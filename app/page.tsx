@@ -1,65 +1,59 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { Suspense } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/Button";
+import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { LandingNavbar } from "@/components/landing/LandingNavbar";
+import { FeaturesSection } from "@/components/landing/FeaturesSection";
+import { HowItWorks } from "@/components/landing/HowItWorks";
+import { SimpleHero } from "@/components/landing/SimpleHero";
+
+export default function LandingPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="relative min-h-screen bg-[#F9FAFB] text-brand-nearblack">
+      <LandingNavbar />
+      
+      <SimpleHero />
+
+      <FeaturesSection />
+      <HowItWorks />
+      
+      {/* Final CTA Section */}
+      <section className="py-40 px-6 bg-white overflow-hidden relative">
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <h2 className="text-5xl md:text-8xl font-black tracking-tighter mb-12">Built for the next generation of builders.</h2>
+          <Link href="/signup">
+            <Button size="lg" className="rounded-[2rem] px-16 py-10 bg-brand-nearblack text-brand-sand font-black text-2xl transition-all hover:scale-105 shadow-[0_40px_100px_-15px_rgba(0,0,0,0.3)]">
+              Join Skedro Today
+            </Button>
+          </Link>
+          <p className="mt-12 text-gray-400 font-bold uppercase tracking-[4px] text-xs">Free to start — No credit card required</p>
+        </div>
+        
+        {/* Background Accent */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-gradient-to-t from-black/[0.02] to-transparent -z-10" />
+      </section>
+
+      <footer className="py-20 px-6 border-t border-black/5 bg-[#F9FAFB] text-center">
+        <div className="flex flex-col items-center gap-8">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-brand-nearblack flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-brand-sand" />
+            </div>
+            <span className="text-xl font-black text-brand-nearblack tracking-tighter uppercase">Skedro</span>
+          </div>
+          <p className="text-xs text-gray-400 font-bold uppercase tracking-[4px]">
+            &copy; 2026 Skedro Technologies. Inspired by the best. Built for the bold.
           </p>
+          <div className="flex gap-8">
+            {['Twitter', 'GitHub', 'LinkedIn', 'Discord'].map(link => (
+              <a key={link} href="#" className="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors">{link}</a>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </footer>
     </div>
   );
 }
